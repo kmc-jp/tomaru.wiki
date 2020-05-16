@@ -15,9 +15,8 @@ sub' (S x) y = pred (sub' x y)
 sub x y = sub' y x
 if 0 y z = z
 if (S x) y z = y
-mod' 0 y = 0
-mod' (S x) y = if (sub y (mod' x y)) (S (mod' x y)) 0
-mod x y = mod' x (pred y)
+mod 0 y = 0
+mod (S x) y = if (sub (pred y) (mod x y)) (S (mod x y)) 0
 -- 対のサポート
 modseq' 0 y = ()
 modseq' (S x) y = (mod y (S (S x))) . (modseq' x y)
