@@ -33,3 +33,4 @@ isprime n = forall (modseq n n)
 - `RPAR`: 右かっこ `)`
 - `S`: 後者関数 `S`
 - `Z`: ゼロ `0`
+- `NL`: 改行 `¥n`
