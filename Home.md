@@ -20,9 +20,17 @@ mod' (S x) y = if (sub y (mod' x y)) (S (mod' x y)) 0
 mod x y = mod' x (pred y)
 -- 対のサポート
 modseq' 0 y = ()
-modseq' (S x) y = (mod y (add 2 x)) . (modseq' x y)
-modseq x y = modseq' (sub x 2) y
+modseq' (S x) y = (mod y (S (S x))) . (modseq' x y)
+modseq x y = modseq' (pred (pred x)) y
 forall () = 1
 forall (x . y) = if x (forall y) 0
 isprime n = forall (modseq n n)
 ```
+
+### トークンの種類
+- `ID`: 識別子 `[a-zA-Z][a-zA-Z0-9_']*`
+- `EQ`: 等号 `=`
+- `LPAR`: 左かっこ `(`
+- `RPAR`: 右かっこ `)`
+- `S`: 後者関数 `S`
+- `Z`: ゼロ `0`
